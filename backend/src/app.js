@@ -73,6 +73,8 @@ export function createApp() {
   if (env.serveFrontend && fs.existsSync(distDir)) {
     app.use(express.static(distDir, { index: false, maxAge: '1h' }));
     app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(distDir, 'index.html')));
+  } else if (env.serveFrontend && !env.isTest) {
+    console.warn(`[server] SERVE_FRONTEND=true but ${distDir} does not exist — only the API is served. Build with the root Dockerfile.`);
   }
 
   app.use(notFoundHandler);

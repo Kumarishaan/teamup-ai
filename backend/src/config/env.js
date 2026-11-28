@@ -56,15 +56,15 @@ export const env = {
   serveFrontend: bool(process.env.SERVE_FRONTEND, false),
 
   auth: {
-    jwtSecret: process.env.JWT_SECRET || 'krishaan10',
+    jwtSecret: process.env.JWT_SECRET || '',
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
     cookieName: 'teamup_session',
     bcryptRounds: int(process.env.BCRYPT_ROUNDS, 12),
   },
 
   github: {
-    clientId: process.env.GITHUB_CLIENT_ID || 'Ov23liyFqbnS2Jy33aUC',
-    clientSecret: process.env.GITHUB_CLIENT_SECRET || '87fd7911090cec23c31cda4b5290068aab109509',
+    clientId: process.env.GITHUB_CLIENT_ID || '',
+    clientSecret: process.env.GITHUB_CLIENT_SECRET || '',
     callbackUrl:
       process.env.GITHUB_OAUTH_CALLBACK_URL || `http://localhost:${port}/api/v1/github/oauth/callback`,
     apiToken: process.env.GITHUB_API_TOKEN || '',
