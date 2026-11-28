@@ -70,7 +70,10 @@ export function createApp() {
 
   // Optional single-service deployment: serve the built React app with SPA fallback.
   const distDir = path.resolve(__dirname, '../../frontend/dist');
-  if (env.serveFrontend && fs.existsSync(distDir)) {
+  const hasDist = fs.existsSync(path.join(distDir, 'index.html'));
+  // Reported by /health so a missing or disabled web build is visible remotely.
+  app.locals.frontend = !env.serveFrontend ? 'disabled' : hasDist ? 'served' : 'missing';
+  if (env.serveFrontend && hasDist) {
     app.use(express.static(distDir, { index: false, maxAge: '1h' }));
     app.get(/^\/(?!api\/).*/, (_req, res) => res.sendFile(path.join(distDir, 'index.html')));
   } else if (env.serveFrontend && !env.isTest) {

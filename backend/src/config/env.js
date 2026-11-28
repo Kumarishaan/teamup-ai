@@ -53,7 +53,7 @@ export const env = {
   /** Custom URL scheme registered by the Android app for deep links. */
   mobileDeepLinkScheme: process.env.MOBILE_DEEP_LINK_SCHEME || 'teamupai',
   /** Serve frontend/dist from the API process (single-service deployment). */
-  serveFrontend: bool(process.env.SERVE_FRONTEND, false),
+  serveFrontend: bool(process.env.SERVE_FRONTEND, NODE_ENV === 'production'),
 
   auth: {
     jwtSecret: process.env.JWT_SECRET || '',

@@ -5,7 +5,7 @@ import { env } from '../config/env.js';
 
 const router = Router();
 
-router.get('/', (_req, res) => {
+router.get('/', (req, res) => {
   const database = databaseStatus();
   sendSuccess(res, {
     message: database === 'connected' ? 'Service healthy' : 'Service running, database unavailable',
@@ -15,6 +15,7 @@ router.get('/', (_req, res) => {
       version: env.appVersion,
       environment: env.nodeEnv,
       database,
+      frontend: req.app.locals.frontend ?? 'disabled',
       uptimeSeconds: Math.round(process.uptime()),
       timestamp: new Date().toISOString(),
     },
