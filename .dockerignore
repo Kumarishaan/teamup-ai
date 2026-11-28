@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/coverage
+**/*.log
+.git
+.env
+.env.*
+!.env.example
+frontend/android
+backend/tests
+**/*serviceAccount*.json
+**/*firebase-adminsdk*.json
+**/google-services.json
+*.keystore
+*.jks

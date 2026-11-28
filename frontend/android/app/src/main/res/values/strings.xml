@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TeamUp AI</string>
+    <string name="title_activity_main">TeamUp AI</string>
+    <string name="package_name">com.teamupai.app</string>
+    <string name="custom_url_scheme">com.teamupai.app</string>
+</resources>
